@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1538;
+  --color-ink-soft: #4a5173;
+  --color-cobalt: #1d35c9;
+  --color-cobalt-deep: #14258f;
+  --color-coral: #d93a2a;
+  --color-coral-deep: #ae2a1d;
+  --color-mist: #e9edff;
+  --color-blush: #ffe9e4;
+  --color-line: #d8dcee;
+}
+
+@theme inline {
+  --font-sans: var(--font-text), "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: var(--font-head), "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: var(--color-ink); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: #fff; }
+
+@layer components {
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.25rem; }
+  .h1 { font-size: clamp(2.375rem, 1.6rem + 3.4vw, 4rem); line-height: 1.03; font-weight: 800; letter-spacing: -0.035em; }
+  .h2 { font-size: clamp(1.875rem, 1.45rem + 1.9vw, 2.875rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .625rem; min-height: 3.25rem; padding: .75rem 1.5rem; border-radius: .75rem; font-weight: 600; transition: background-color .2s, color .2s; }
+  .btn-blue { background: var(--color-cobalt); color: #fff; }
+  .btn-blue:hover { background: var(--color-cobalt-deep); }
+  .btn-red { background: var(--color-coral); color: #fff; }
+  .btn-red:hover { background: var(--color-coral-deep); }
+  .btn-line { box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .btn-line:hover { background: var(--color-ink); color: #fff; }
+  .btn-white { background: #fff; color: var(--color-ink); }
+  .btn-white:hover { background: var(--color-mist); }
+}
+
+/* The headline comes into focus, the way a lens does */
+@keyframes focus-in { from { filter: blur(12px); } to { filter: blur(0); } }
+.focus-in { animation: focus-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* Diagram parts */
+.dia [data-p] { transition: opacity .3s; }
+.dia .dim { opacity: .22; }
+/* The drawing is small on phones, so its label grows to stay readable */
+@media (max-width: 1023px) { .dia .tag { transform: scale(1.55); transform-box: fill-box; transform-origin: center; } }
+
+/* Before and after slider */
+.compare { --x: 50%; }
+.compare .top { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare .bar { left: var(--x); }
+.compare input { touch-action: pan-y; cursor: ew-resize; }
+.compare input:focus-visible ~ .bar .knob { outline: 3px solid #fff; outline-offset: 3px; }
+
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility .3s; }
+.fold > div { overflow: hidden; }
+.open > .fold { grid-template-rows: 1fr; visibility: visible; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
