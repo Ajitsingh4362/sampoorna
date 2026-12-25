@@ -1,7 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import type { Dept, Service } from "@/content/hospital";
+import { Arrow } from "./icons";
 import { EyeDiagram, ToothDiagram } from "./Diagrams";
 
 type P = { dept: Dept; services: Service[] };
@@ -37,7 +39,8 @@ function View({ dept, services, first }: P & { first: number }) {
             </h3>
             <div id={`s${i}`} className="fold"><div className="px-5 sm:px-6">
               <p>{s.text}</p>
-              <p className="mt-3 pb-6 font-semibold">{s.signs}</p>
+              <p className="mt-3 font-semibold">{s.signs}</p>
+              <Link prefetch={false} href={`/treatments/${s.slug}`} className="mt-4 mb-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 font-semibold text-ink transition-colors hover:bg-gold">Read more<span className="sr-only"> about {s.title}</span> <Arrow /></Link>
             </div></div>
           </li>
         ))}

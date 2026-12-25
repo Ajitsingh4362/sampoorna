@@ -51,27 +51,27 @@ export const doctors = [
   },
 ];
 
-export type Service = { part: string; title: string; text: string; signs: string };
+export type Service = { slug: string; part: string; title: string; text: string; signs: string };
 
 export const eyeServices: Service[] = [
-  { part: "all", title: "Comprehensive eye test", text: "A full check of both eyes: how clearly you see, the front of the eye, the lens, the pressure and the retina at the back.", signs: "Good for anyone over 40, and for children who sit close to the TV or board." },
-  { part: "focus", title: "Refractive error and glasses prescription", text: "When light does not focus exactly on the retina, things look blurred near or far. We measure the power and write the right prescription.", signs: "Come if you get headaches, squint, or hold the phone far away to read." },
-  { part: "lens", title: "Cataract examination and surgery", text: "A cataract is the eye's own lens turning cloudy. The cloudy lens is removed and a clear artificial one is placed, by phacoemulsification or SICS. The doctor advises which suits your eye.", signs: "Come if vision is hazy, lights glare at night, or glasses no longer help." },
-  { part: "retina", title: "Diabetic and hypertensive retinopathy", text: "Sugar and high blood pressure can damage the fine blood vessels of the retina. Screening finds it early, and treatment protects the sight you have.", signs: "If you have diabetes or BP, get a retina check every year, even if you see well." },
-  { part: "nerve", title: "Detailed glaucoma evaluation", text: "Glaucoma slowly harms the nerve that carries sight to the brain. Lost vision does not come back, so finding it early matters most.", signs: "Come if someone in your family has glaucoma, or if side vision feels reduced." },
-  { part: "tear", title: "Dry eye test and treatment", text: "The thin film of tears that keeps the eye smooth can dry up. We test the tears, then treat the cause as well as the burning.", signs: "Come if eyes burn, feel gritty, or water after long phone or computer use." },
-  { part: "conj", title: "Allergic eye disease treatment", text: "Dust, pollen and smoke can inflame the clear skin over the white of the eye. The right drops settle it. Avoid buying steroid drops on your own.", signs: "Come if eyes itch, turn red or swell, mainly when the season changes." },
-  { part: "aqueous", title: "IOP check-up", text: "IOP is the pressure of the fluid inside the eye. The check takes a few minutes, and high pressure is a main risk for glaucoma.", signs: "Advised after 40, and for anyone using steroid drops or tablets." },
+  { slug: "eye-test", part: "all", title: "Comprehensive eye test", text: "A full check of both eyes: how clearly you see, the front of the eye, the lens, the pressure and the retina at the back.", signs: "Good for anyone over 40, and for children who sit close to the TV or board." },
+  { slug: "glasses", part: "focus", title: "Refractive error and glasses prescription", text: "When light does not focus exactly on the retina, things look blurred near or far. We measure the power and write the right prescription.", signs: "Come if you get headaches, squint, or hold the phone far away to read." },
+  { slug: "cataract-surgery", part: "lens", title: "Cataract examination and surgery", text: "A cataract is the eye's own lens turning cloudy. The cloudy lens is removed and a clear artificial one is placed, by phacoemulsification or SICS. The doctor advises which suits your eye.", signs: "Come if vision is hazy, lights glare at night, or glasses no longer help." },
+  { slug: "diabetic-retina-check", part: "retina", title: "Diabetic and hypertensive retinopathy", text: "Sugar and high blood pressure can damage the fine blood vessels of the retina. Screening finds it early, and treatment protects the sight you have.", signs: "If you have diabetes or BP, get a retina check every year, even if you see well." },
+  { slug: "glaucoma", part: "nerve", title: "Detailed glaucoma evaluation", text: "Glaucoma slowly harms the nerve that carries sight to the brain. Lost vision does not come back, so finding it early matters most.", signs: "Come if someone in your family has glaucoma, or if side vision feels reduced." },
+  { slug: "dry-eye", part: "tear", title: "Dry eye test and treatment", text: "The thin film of tears that keeps the eye smooth can dry up. We test the tears, then treat the cause as well as the burning.", signs: "Come if eyes burn, feel gritty, or water after long phone or computer use." },
+  { slug: "eye-allergy", part: "conj", title: "Allergic eye disease treatment", text: "Dust, pollen and smoke can inflame the clear skin over the white of the eye. The right drops settle it. Avoid buying steroid drops on your own.", signs: "Come if eyes itch, turn red or swell, mainly when the season changes." },
+  { slug: "eye-pressure-check", part: "aqueous", title: "IOP check-up", text: "IOP is the pressure of the fluid inside the eye. The check takes a few minutes, and high pressure is a main risk for glaucoma.", signs: "Advised after 40, and for anyone using steroid drops or tablets." },
 ];
 
 export const dentalServices: Service[] = [
-  { part: "tartar", title: "Scaling and cleaning of teeth", text: "Hard yellow tartar cannot be brushed away. Scaling lifts it off the teeth and from the gum line, and polishing leaves them smooth.", signs: "Come if you see yellow or brown deposits, or have bad breath. Usually advised every 6 to 12 months." },
-  { part: "pulp", title: "Root canal treatment (RCT)", text: "When decay reaches the nerve, the infected pulp is cleaned out and the root is sealed. The tooth is numbed first, and in most cases it can be saved.", signs: "Come if a tooth aches at night, or hot and cold pain stays for long." },
-  { part: "gum", title: "Gum disease treatment", text: "Germs under the gum line make gums swell and slowly loosen healthy teeth. Deep cleaning and home care bring the gums back under control.", signs: "Come if gums bleed while brushing, or teeth feel loose." },
-  { part: "root", title: "Tooth extraction", text: "A tooth that cannot be saved is removed gently after numbing. You go home with clear instructions for the first few days.", signs: "Come if a tooth is badly broken, very loose, or a wisdom tooth keeps hurting." },
-  { part: "implant", title: "Dental implants and bridges", text: "An implant is a small metal root set in the jawbone with a new tooth on top. A bridge fills the gap using the teeth beside it.", signs: "For one or more missing teeth, or if you cannot chew on one side." },
-  { part: "filling", title: "Dental filling", text: "The decayed part is cleaned and the hole is filled. Done early, it stops decay from reaching the nerve and saves you a root canal.", signs: "Come if you see a black spot or hole, or food gets stuck in one place." },
-  { part: "enamel", title: "Cosmetic dentistry", text: "Improves the colour, shape and gaps of the teeth you show when you smile. The doctor explains the options that suit your teeth.", signs: "For stained, chipped or uneven front teeth." },
+  { slug: "teeth-cleaning", part: "tartar", title: "Scaling and cleaning of teeth", text: "Hard yellow tartar cannot be brushed away. Scaling lifts it off the teeth and from the gum line, and polishing leaves them smooth.", signs: "Come if you see yellow or brown deposits, or have bad breath. Usually advised every 6 to 12 months." },
+  { slug: "root-canal", part: "pulp", title: "Root canal treatment (RCT)", text: "When decay reaches the nerve, the infected pulp is cleaned out and the root is sealed. The tooth is numbed first, and in most cases it can be saved.", signs: "Come if a tooth aches at night, or hot and cold pain stays for long." },
+  { slug: "gum-treatment", part: "gum", title: "Gum disease treatment", text: "Germs under the gum line make gums swell and slowly loosen healthy teeth. Deep cleaning and home care bring the gums back under control.", signs: "Come if gums bleed while brushing, or teeth feel loose." },
+  { slug: "tooth-extraction", part: "root", title: "Tooth extraction", text: "A tooth that cannot be saved is removed gently after numbing. You go home with clear instructions for the first few days.", signs: "Come if a tooth is badly broken, very loose, or a wisdom tooth keeps hurting." },
+  { slug: "dental-implants", part: "implant", title: "Dental implants and bridges", text: "An implant is a small metal root set in the jawbone with a new tooth on top. A bridge fills the gap using the teeth beside it.", signs: "For one or more missing teeth, or if you cannot chew on one side." },
+  { slug: "dental-filling", part: "filling", title: "Dental filling", text: "The decayed part is cleaned and the hole is filled. Done early, it stops decay from reaching the nerve and saves you a root canal.", signs: "Come if you see a black spot or hole, or food gets stuck in one place." },
+  { slug: "cosmetic-dentistry", part: "enamel", title: "Cosmetic dentistry", text: "Improves the colour, shape and gaps of the teeth you show when you smile. The doctor explains the options that suit your teeth.", signs: "For stained, chipped or uneven front teeth." },
 ];
 
 export const eyeFaqs = [
@@ -86,16 +86,18 @@ export const dentalFaqs = [
   { q: "How often should I get a dental check-up?", a: "Every six months suits most people. The doctor may call you sooner if you have gum disease or diabetes." },
 ];
 
+export type SymptomIcon = "haze" | "book" | "tears" | "itch" | "sugar" | "pain" | "blood" | "hole" | "missing" | "stain";
+
 // t is the position of the matching treatment in eyeServices or dentalServices
-export const symptoms: { en: string; hi: string; dept: Dept; t: number }[] = [
-  { en: "Hazy or blurred vision", hi: "धुंधला दिखना", dept: "eye", t: 2 },
-  { en: "Headache while reading", hi: "पढ़ते समय सिरदर्द", dept: "eye", t: 1 },
-  { en: "Burning, watery eyes", hi: "आँखों में जलन, पानी", dept: "eye", t: 5 },
-  { en: "Red, itchy eyes", hi: "लाल आँखें, खुजली", dept: "eye", t: 6 },
-  { en: "Diabetes or high BP", hi: "शुगर या बीपी", dept: "eye", t: 3 },
-  { en: "Tooth pain", hi: "दाँत में दर्द", dept: "dental", t: 1 },
-  { en: "Bleeding gums", hi: "मसूड़ों से खून", dept: "dental", t: 2 },
-  { en: "Hole or black spot", hi: "दाँत में छेद या कालापन", dept: "dental", t: 5 },
-  { en: "Missing tooth", hi: "दाँत न होना", dept: "dental", t: 4 },
-  { en: "Yellow teeth", hi: "पीले दाँत", dept: "dental", t: 0 },
+export const symptoms: { icon: SymptomIcon; en: string; hi: string; dept: Dept; t: number }[] = [
+  { icon: "haze", en: "Hazy or blurred vision", hi: "धुंधला दिखना", dept: "eye", t: 2 },
+  { icon: "book", en: "Headache while reading", hi: "पढ़ते समय सिरदर्द", dept: "eye", t: 1 },
+  { icon: "tears", en: "Burning, watery eyes", hi: "आँखों में जलन, पानी", dept: "eye", t: 5 },
+  { icon: "itch", en: "Red, itchy eyes", hi: "लाल आँखें, खुजली", dept: "eye", t: 6 },
+  { icon: "sugar", en: "Diabetes or high BP", hi: "शुगर या बीपी", dept: "eye", t: 3 },
+  { icon: "pain", en: "Tooth pain", hi: "दाँत में दर्द", dept: "dental", t: 1 },
+  { icon: "blood", en: "Bleeding gums", hi: "मसूड़ों से खून", dept: "dental", t: 2 },
+  { icon: "hole", en: "Hole or black spot", hi: "दाँत में छेद या कालापन", dept: "dental", t: 5 },
+  { icon: "missing", en: "Missing tooth", hi: "दाँत न होना", dept: "dental", t: 4 },
+  { icon: "stain", en: "Yellow teeth", hi: "पीले दाँत", dept: "dental", t: 0 },
 ];

@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Compare } from "@/components/Compare";
 import { HomeHero } from "@/components/HomeHero";
-import { Arrow, Eye, Out, Phone, Pin, Tooth } from "@/components/icons";
+import { Arrow, Out, Phone, Pin, Tooth } from "@/components/icons";
+import { Procedure } from "@/components/Procedure";
+import { SymptomIcon } from "@/components/SymptomIcon";
 import { DoctorCards, VisitBand } from "@/components/sections";
 import { clinics, dentalServices, eyeServices, hospital, symptoms, type Dept } from "@/content/hospital";
 import { showPhone, tel } from "@/content/links";
@@ -60,18 +62,15 @@ export default function Home() {
         <h2 className="h2 text-center">What is troubling you?</h2>
         <p lang="hi" className="mt-2 text-center text-lg text-ink-soft">अपनी तकलीफ़ चुनिए, इलाज जानिए</p>
         <ul className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 lg:gap-4">
-          {symptoms.map((s) => {
-            const I = s.dept === "eye" ? Eye : Tooth;
-            return (
+          {symptoms.map((s) => (
               <li key={s.en}>
                 <Link prefetch={false} href={`${clinics[s.dept].href}?t=${s.t}#treatments`} className="card lift group flex h-full flex-col rounded-3xl p-4 sm:p-5">
-                  <span className={`grid size-11 place-items-center rounded-2xl transition-colors ${s.dept === "eye" ? "bg-mist text-cobalt group-hover:bg-cobalt group-hover:text-white" : "bg-blush text-coral group-hover:bg-coral group-hover:text-white"}`}><I className="size-6" /></span>
+                  <span className={`grid size-13 place-items-center rounded-2xl transition-colors ${s.dept === "eye" ? "bg-mist text-cobalt group-hover:bg-cobalt group-hover:text-white" : "bg-blush text-coral group-hover:bg-coral group-hover:text-white"}`}><SymptomIcon name={s.icon} /></span>
                   <span lang="hi" className="mt-4 text-xl leading-snug font-bold">{s.hi}</span>
                   <span className="mt-1 text-[0.9375rem] leading-snug text-ink-soft">{s.en}</span>
                 </Link>
               </li>
-            );
-          })}
+          ))}
         </ul>
       </section>
 
@@ -88,6 +87,13 @@ export default function Home() {
               <span className="mt-5 flex flex-wrap gap-2">{d.list.map((t) => <span key={t} className="chip">{t}</span>)}</span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="stage later on-dark mb-16 bg-linear-to-br from-night to-ink lg:mb-24">
+        <div className="mx-auto max-w-[1280px] px-5 py-14 lg:py-24 xl:px-0">
+          <h2 className="h2 mb-8 max-w-3xl">Watch what the doctor does, step by step</h2>
+          <Procedure />
         </div>
       </section>
 
