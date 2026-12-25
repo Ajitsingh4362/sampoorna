@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Arrow, Phone, Pin, WhatsApp } from "@/components/icons";
-import { clinics, hospital } from "@/content/hospital";
+import { Phone, Pin, WhatsApp } from "@/components/icons";
+import { PageHero, VisitBand } from "@/components/sections";
+import { hospital } from "@/content/hospital";
 import { showPhone, tel, waHello } from "@/content/links";
 
 export const metadata: Metadata = {
@@ -10,46 +10,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const way = ["On the Patna Arwal main road", "Look for the Pollution Testing Centre, we are opposite", "Shri Bala Ji Seva Sadan building, 2nd floor"];
+
 export default function Contact() {
-  const a = hospital.address;
   return (
     <>
-      <section className="on-dark bg-cobalt text-white">
-        <div className="wrap py-12 lg:py-20">
-          <h1 className="h1">Call, message or visit</h1>
-          <div className="mt-8 grid gap-x-14 sm:grid-cols-2">
-            {hospital.phones.map((n) => (
-              <a key={n} href={tel(n)} className="flex items-center gap-4 border-t border-white/30 py-6 font-display text-[clamp(2rem,1.2rem+3.4vw,3.75rem)] leading-none font-extrabold tracking-[-0.035em] tabular-nums hover:underline">
-                <Phone className="size-8 shrink-0 lg:size-10" />{showPhone(n)}
-              </a>
-            ))}
-          </div>
-          <a href={waHello} target="_blank" rel="noopener" className="btn btn-white mt-3"><WhatsApp /> Message on WhatsApp</a>
+      <PageHero image="/images/dental-chair.webp" position="object-[80%_45%]" title="Call, message or visit" text="Ask about a treatment, a date or the way to reach us." />
+      <section className="wrap sec grid gap-5 lg:grid-cols-2">
+        <div className="card p-6 sm:p-10">
+          <h2 className="h2">Talk to us</h2>
+          {hospital.phones.map((n) => (
+            <a key={n} href={tel(n)} className="mt-4 flex items-center gap-4 rounded-2xl bg-mist p-4 font-display text-[clamp(1.625rem,1.2rem+1.8vw,2.5rem)] leading-none font-extrabold tracking-[-0.03em] tabular-nums transition-colors hover:bg-cobalt hover:text-white">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-cobalt text-white"><Phone /></span>{showPhone(n)}
+            </a>
+          ))}
+          <a href={waHello} target="_blank" rel="noopener" className="btn mt-5 w-full bg-ink text-white hover:bg-night"><WhatsApp /> Message on WhatsApp</a>
         </div>
-      </section>
-      <section className="wrap grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
-        <div>
+        <div className="card p-6 sm:p-10">
           <h2 className="h2">How to reach</h2>
-          <address className="mt-5 text-lg not-italic">{a.line1}<br />{a.line2}<br />{a.line3}</address>
-          <ul className="mt-6 border-t border-line">
-            {["On the Patna Arwal main road", "Look for the Pollution Testing Centre, we are opposite", "Shri Bala Ji Seva Sadan building, 2nd floor"].map((t) => <li key={t} className="border-b border-line py-3 font-medium">{t}</li>)}
-          </ul>
-          <a href={hospital.mapsUrl} target="_blank" rel="noopener" className="btn btn-blue mt-7"><Pin /> Open in Google Maps</a>
-        </div>
-        <div>
-          <h2 className="h2">Clinic timings</h2>
-          <div className="mt-6 overflow-hidden rounded-2xl">
-            {Object.values(clinics).map((c, i) => (
-              <div key={c.label} className={`p-7 ${i ? "bg-blush" : "bg-mist"}`}>
-                <h3 className={`text-2xl font-extrabold tracking-tight ${i ? "text-coral" : "text-cobalt"}`}>{c.label}</h3>
-                <p className="mt-1 text-lg font-semibold">{c.daysText}</p>
-                <p>{hospital.hours}, {c.doctor}</p>
-              </div>
-            ))}
-          </div>
-          <Link href="/appointment" className="btn btn-line mt-7">Book appointment <Arrow /></Link>
+          <ol className="mt-6 space-y-5">
+            {way.map((t, i) => <li key={t} className="flex items-center gap-4 text-lg font-medium"><span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold font-display text-xl font-extrabold">{i + 1}</span>{t}</li>)}
+          </ol>
+          <a href={hospital.mapsUrl} target="_blank" rel="noopener" className="btn btn-blue mt-8 w-full"><Pin /> Open in Google Maps</a>
         </div>
       </section>
+      <VisitBand />
     </>
   );
 }

@@ -85,3 +85,17 @@ export const dentalFaqs = [
   { q: "Does scaling loosen the teeth?", a: "No. Tartar can hide gaps and gum loss that were already there. Removing it lets the gums heal." },
   { q: "How often should I get a dental check-up?", a: "Every six months suits most people. The doctor may call you sooner if you have gum disease or diabetes." },
 ];
+
+// t is the position of the matching treatment in eyeServices or dentalServices
+export const symptoms: { en: string; hi: string; dept: Dept; t: number }[] = [
+  { en: "Hazy or blurred vision", hi: "धुंधला दिखना", dept: "eye", t: 2 },
+  { en: "Headache while reading", hi: "पढ़ते समय सिरदर्द", dept: "eye", t: 1 },
+  { en: "Burning, watery eyes", hi: "आँखों में जलन, पानी", dept: "eye", t: 5 },
+  { en: "Red, itchy eyes", hi: "लाल आँखें, खुजली", dept: "eye", t: 6 },
+  { en: "Diabetes or high BP", hi: "शुगर या बीपी", dept: "eye", t: 3 },
+  { en: "Tooth pain", hi: "दाँत में दर्द", dept: "dental", t: 1 },
+  { en: "Bleeding gums", hi: "मसूड़ों से खून", dept: "dental", t: 2 },
+  { en: "Hole or black spot", hi: "दाँत में छेद या कालापन", dept: "dental", t: 5 },
+  { en: "Missing tooth", hi: "दाँत न होना", dept: "dental", t: 4 },
+  { en: "Yellow teeth", hi: "पीले दाँत", dept: "dental", t: 0 },
+];

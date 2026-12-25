@@ -3,7 +3,8 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { clinics, dentalServices, eyeServices, hospital, type Dept } from "@/content/hospital";
 import { clinicDates } from "@/content/dates";
-import { showPhone, tel, wa } from "@/content/links";
+import { checkPatient, requestLink } from "@/content/booking";
+import { showPhone, tel } from "@/content/links";
 import { useNow } from "./useNow";
 import { Phone, WhatsApp } from "./icons";
 
@@ -12,7 +13,7 @@ const field = "mt-2 block w-full rounded-xl border-2 border-line bg-white px-4 p
 
 function Choice({ name, value, checked, onPick, children }: { name: string; value: string; checked: boolean; onPick: () => void; children: React.ReactNode }) {
   return (
-    <label className="flex min-h-12 cursor-pointer flex-col justify-center rounded-xl border-2 border-line px-4 py-3 has-checked:border-cobalt has-checked:bg-mist has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cobalt">
+    <label className="flex min-h-12 cursor-pointer flex-col justify-center rounded-2xl border-2 border-line px-4 py-3 transition-colors hover:border-cobalt/40 has-checked:border-cobalt has-checked:bg-mist has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-cobalt">
       <input type="radio" name={name} value={value} checked={checked} onChange={onPick} className="sr-only" />
       {children}
     </label>
@@ -36,29 +37,15 @@ export function BookingForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get("name")).trim();
-    const phone = String(data.get("phone")).replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
-    const next = {
-      name: name ? undefined : "Write the patient's name.",
-      phone: /^[6-9]\d{9}$/.test(phone) ? undefined : "Write a 10 digit mobile number.",
-    };
+    const name = String(data.get("name")), phone = String(data.get("phone"));
+    const next = checkPatient(name, phone);
     setErrors(next);
     const bad = next.name ? "name" : next.phone ? "phone" : null;
     if (bad || !day) {
       if (bad) (form.elements.namedItem(bad) as HTMLInputElement).focus();
       return;
     }
-    const note = String(data.get("note")).trim();
-    const url = wa([
-      `Appointment request: ${hospital.name}`,
-      `Department: ${clinics[dept].label} (${clinics[dept].doctor})`,
-      `Day: ${day.long}, ${day.date} ${day.month} ${day.iso.slice(0, 4)}`,
-      `Time: ${time}`,
-      `For: ${data.get("service")}`,
-      `Patient: ${name}`,
-      `Mobile: ${phone}`,
-      note && `Note: ${note}`,
-    ].filter(Boolean).join("\n"));
+    const url = requestLink({ dept, day, time, name, phone, service: String(data.get("service")), note: String(data.get("note")) });
     setSent(url);
     window.open(url, "_blank", "noopener");
   }
@@ -120,7 +107,7 @@ export function BookingForm() {
       <div>
         <div className="flex flex-wrap gap-3">
           <button type="submit" className="btn btn-blue w-full sm:w-auto"><WhatsApp /> Send request on WhatsApp</button>
-          <a href={tel(hospital.phones[0])} className="btn btn-line w-full sm:w-auto"><Phone /> Call {showPhone(hospital.phones[0])}</a>
+          <a href={tel(hospital.phones[0])} className="btn w-full bg-mist hover:bg-ink hover:text-white sm:w-auto"><Phone /> Call {showPhone(hospital.phones[0])}</a>
         </div>
         <p className="mt-4 text-ink-soft" role="status">
           {sent
